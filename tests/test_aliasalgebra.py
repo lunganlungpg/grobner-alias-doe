@@ -130,3 +130,33 @@ def test_bad_input():
         A.plackett_burman(16)
     with pytest.raises(ValueError, match="unknown factor"):
         A.vanishing_ideal([(0, 1), (1, 0)]).normal_form("Z")
+
+
+def test_decimal_levels_are_exact():
+    """0.1 + 0.2 + 0.7 is not 1 in floating point, so the most important alias was missed."""
+    mixture = [(0.1, 0.2, 0.7), (0.2, 0.3, 0.5), (0.6, 0.1, 0.3), (0.3, 0.3, 0.4)]
+    I = A.vanishing_ideal(mixture)
+    assert I.show("A") == "A = 1 - C - B"
+    assert A.vanishing_ideal([[str(x) for x in p] for p in mixture]).equations() == I.equations()
+    centroid = [
+        (1, 0, 0),
+        (0, 1, 0),
+        (0, 0, 1),
+        (1 / 3, 1 / 3, 1 / 3),
+        (0.5, 0.5, 0),
+        (0.5, 0, 0.5),
+    ]
+    J = A.vanishing_ideal(centroid)
+    assert J.show("A") == "A = 1 - C - B"
+    assert all(max(m) <= 2 for m in J.standard)
+
+
+def test_numbers_are_read_as_they_were_meant():
+    assert [A.exact(x) for x in (0.1, 1 / 3, 2.5, 7, "2/7", np.float64(0.7))] == [
+        Fraction(1, 10), Fraction(1, 3), Fraction(5, 2), Fraction(7), Fraction(2, 7), Fraction(7, 10),
+    ]  # fmt: skip
+    assert A.exact(0.33333) == Fraction(33333, 100000)  # five digits are not a third
+
+
+def test_bound_for_few_columns():
+    assert A.es2_bound(12, 5) == 0 == A.es2(A.plackett_burman(12)[:, :5])
