@@ -97,6 +97,20 @@ def polynomial(c: dict[Monomial, Fraction], factors: Sequence[str]) -> str:
     return out.strip() or "0"
 
 
+def exact(x) -> Fraction:
+    """The number that was meant: 0.1 is 1/10 and 0.3333333333333333 is 1/3.
+
+    A float is not exactly 0.1, so 0.1 + 0.2 + 0.7 = 1 would not hold and the alias would be
+    missed. Fractions with a denominator up to 10000 are recognised, everything else is taken as
+    the decimal number that is printed.
+    """
+    if isinstance(x, (Fraction, int, str)):
+        return Fraction(x)
+    x = float(x)
+    near = Fraction(x).limit_denominator(10_000)
+    return near if abs(float(near) - x) <= 4e-16 * max(1.0, abs(x)) else Fraction(repr(x))
+
+
 def vanishing_ideal(
     points: Sequence[Sequence], factors: Sequence[str] | None = None, order=grevlex
 ) -> Ideal:
@@ -105,7 +119,7 @@ def vanishing_ideal(
     A monomial whose values on the design are new becomes a standard monomial. One whose
     values depend on earlier ones gives an alias, and its multiples are skipped.
     """
-    pts = tuple(dict.fromkeys(tuple(Fraction(x) for x in p) for p in points))
+    pts = tuple(dict.fromkeys(tuple(exact(x) for x in p) for p in points))
     k = len(pts[0])
     factors = tuple(factors or [chr(65 + i) if k <= 26 else f"x{i + 1}" for i in range(k)])
     n = len(pts)

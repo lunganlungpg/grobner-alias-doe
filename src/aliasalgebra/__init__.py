@@ -9,7 +9,7 @@ from .designs import (
     l18,
     plackett_burman,
 )
-from .ideal import Ideal, grevlex, grlex, is_hierarchical, lex, vanishing_ideal, weighted
+from .ideal import Ideal, exact, grevlex, grlex, is_hierarchical, lex, vanishing_ideal, weighted
 from .models import fan, hierarchical_models, identifiable
 from .words import (
     alias_table,
@@ -31,6 +31,7 @@ __all__ = [
     "column_classes",
     "es2",
     "es2_bound",
+    "exact",
     "fan",
     "fraction",
     "full_factorial",

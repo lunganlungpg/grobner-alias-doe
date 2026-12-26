@@ -142,7 +142,12 @@ def es2(D) -> float:
 
 
 def es2_bound(n: int, m: int) -> float:
-    """Lower bound of Nguyen (1996) and Tang and Wu (1997) for m > n - 1 balanced columns."""
+    """Lower bound of Nguyen (1996) and Tang and Wu (1997) for m > n - 1 balanced columns.
+
+    With fewer columns they can all be orthogonal, and the bound is 0.
+    """
+    if m <= n - 1:
+        return 0.0
     return n * n * (m - n + 1) / ((m - 1) * (n - 1))
 
 
