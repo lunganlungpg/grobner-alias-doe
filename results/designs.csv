@@ -1,0 +1,9 @@
+design,runs,factors,strength,projectivity,resolution,A3,A4,A5
+"2^(5-2), 8 runs",8,5,2,2,3,2,1,0
+"Plackett-Burman, 12 runs",12,5,2,3,3.667,1.111,0.5556,0
+"2^(5-1), 16 runs",16,5,4,4,5,0,0,1
+"2^(6-2), 16 runs",16,6,3,3,4,0,3,0
+"Plackett-Burman, 12 runs, 6 factors",12,6,2,3,3.667,2.222,1.667,0
+"Plackett-Burman, 12 runs, 11 factors",12,11,2,3,3.667,18.33,36.67,29.33
+"L9, 4 factors at 3 levels",9,4,2,2,,8,0,0
+"L18, 1 at 2 and 7 at 3 levels",18,8,2,2,,28,52.5,52.5

@@ -1,0 +1,6 @@
+design,points,found_by_term_orders,all_hierarchical
+"5 scattered points, 2 factors",5,3,4
+"Latin hypercube, 6 points, 2 factors",6,7,11
+"2^(4-1), 8 runs",8,12,12
+"Plackett-Burman, 3 columns, 8 distinct runs",8,1,1
+"Box-Behnken-like, 7 points, 3 factors",7,7,9
